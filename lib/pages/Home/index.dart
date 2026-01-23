@@ -4,6 +4,7 @@ import 'package:hm_shop/components/Home/HmHot.dart';
 import 'package:hm_shop/components/Home/HmMoreLIst.dart';
 import 'package:hm_shop/components/Home/HmSlider.dart';
 import 'package:hm_shop/components/Home/HmSuggestion.dart';
+import 'package:hm_shop/viewmodels/home.dart';
 // ignore: depend_on_referenced_packages
 // import 'package:hm_shop/components/Home/HmSlider.dart';
 
@@ -15,11 +16,25 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  final List<BannerItem> _bannerList = [
+  BannerItem(
+    id: "1",
+    imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/1.jpg",
+  ),
+  BannerItem(
+    id: "2",
+    imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/2.png",
+  ),
+  BannerItem(
+    id: "3",
+    imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/3.jpg",
+  ),
+];
   // 获取滚动容器的内容
   List<Widget> _getScrollChildern() {
     return [
       // 包裹普通widget的
-      SliverToBoxAdapter(child: HmSlider()), 
+      SliverToBoxAdapter(child: HmSlider(bannerList: _bannerList,)), 
       SliverToBoxAdapter(child: SizedBox(height: 10,)), 
       SliverToBoxAdapter(child: HmCategory()),
       SliverToBoxAdapter(child: SizedBox(height: 10,)), 
