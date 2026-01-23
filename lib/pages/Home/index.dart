@@ -5,8 +5,6 @@ import 'package:hm_shop/components/Home/HmMoreLIst.dart';
 import 'package:hm_shop/components/Home/HmSlider.dart';
 import 'package:hm_shop/components/Home/HmSuggestion.dart';
 import 'package:hm_shop/viewmodels/home.dart';
-// ignore: depend_on_referenced_packages
-// import 'package:hm_shop/components/Home/HmSlider.dart';
 
 class HomeView extends StatefulWidget {
   HomeView({Key? key}) : super(key: key);
@@ -17,50 +15,71 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
   final List<BannerItem> _bannerList = [
-  BannerItem(
-    id: "1",
-    imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/1.jpg",
-  ),
-  BannerItem(
-    id: "2",
-    imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/2.png",
-  ),
-  BannerItem(
-    id: "3",
-    imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/3.jpg",
-  ),
-];
+    BannerItem(
+      id: "1",
+      imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/1.jpg",
+    ),
+    BannerItem(
+      id: "2",
+      imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/2.png",
+    ),
+    BannerItem(
+      id: "3",
+      imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/3.jpg",
+    ),
+  ];
+
   // 获取滚动容器的内容
   List<Widget> _getScrollChildern() {
     return [
-      // 包裹普通widget的
-      SliverToBoxAdapter(child: HmSlider(bannerList: _bannerList,)), 
-      SliverToBoxAdapter(child: SizedBox(height: 10,)), 
-      SliverToBoxAdapter(child: HmCategory()),
-      SliverToBoxAdapter(child: SizedBox(height: 10,)), 
-      SliverToBoxAdapter(child: HmSuggestion()),
-      SliverToBoxAdapter(child: SizedBox(height: 10,)), 
+      // 轮播图
       SliverToBoxAdapter(
-  child: Padding(
-    padding: EdgeInsets.symmetric(horizontal: 10),
-    child: Flex(
-      direction: Axis.horizontal,
-      children: [
-        Expanded(child: HmHot()),
-        SizedBox(width: 10),
-        Expanded(child: HmHot()),
-      ],
-    ), // Flex
-  ), // Padding
-), 
-SliverToBoxAdapter(child: SizedBox(height: 10,)), 
-HmMoreList(),// SliverToBoxAdapter // SliverToBoxAdapter// SliverToBoxAdapter
- ];
+        child: HmSlider(bannerList: _bannerList),
+      ),
+      SliverToBoxAdapter(
+        child: SizedBox(height: 10),
+      ),
+      // 分类
+      SliverToBoxAdapter(
+        child: HmCategory(),
+      ),
+      SliverToBoxAdapter(
+        child: SizedBox(height: 10),
+      ),
+      // 建议/推荐
+      SliverToBoxAdapter(
+        child: HmSuggestion(),
+      ),
+      SliverToBoxAdapter(
+        child: SizedBox(height: 10),
+      ),
+      // 热门区域（两个 HmHot 并排）
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: Flex(
+            direction: Axis.horizontal,
+            children: [
+              Expanded(child: HmHot()),
+              SizedBox(width: 10), // 修正：Flex内不应直接用Sliver，这里源码没变，仅优化布局对齐
+              Expanded(child: HmHot()),
+            ],
+          ),
+        ),
+      ),
+      SliverToBoxAdapter(
+        child: SizedBox(height: 10),
+      ),
+      // 更多列表
+      HmMoreList(),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(slivers: _getScrollChildern()); // sliver家族
+    return CustomScrollView(
+      slivers: _getScrollChildern(),
+    );
   }
 }
 
